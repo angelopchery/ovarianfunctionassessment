@@ -1,0 +1,823 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "b0e327c7-64ca-4650-8665-e81cb2dc497d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 1/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m28s\u001b[0m 2s/step - accuracy: 0.2953 - loss: 1.5132 - val_accuracy: 0.4800 - val_loss: 0.8965\n",
+      "Epoch 2/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.5101 - loss: 0.9460 - val_accuracy: 0.6000 - val_loss: 0.7811\n",
+      "Epoch 3/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m23s\u001b[0m 2s/step - accuracy: 0.5442 - loss: 0.8513 - val_accuracy: 0.7200 - val_loss: 0.5927\n",
+      "Epoch 4/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m23s\u001b[0m 2s/step - accuracy: 0.6731 - loss: 0.6420 - val_accuracy: 0.8000 - val_loss: 0.4533\n",
+      "Epoch 5/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.7289 - loss: 0.5340 - val_accuracy: 0.7400 - val_loss: 0.4242\n",
+      "Epoch 6/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m42s\u001b[0m 2s/step - accuracy: 0.7419 - loss: 0.4479 - val_accuracy: 0.6800 - val_loss: 0.5372\n",
+      "Epoch 7/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m25s\u001b[0m 2s/step - accuracy: 0.7509 - loss: 0.4192 - val_accuracy: 0.7400 - val_loss: 0.4551\n",
+      "Epoch 8/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m25s\u001b[0m 2s/step - accuracy: 0.8430 - loss: 0.3817 - val_accuracy: 0.8400 - val_loss: 0.4275\n",
+      "Epoch 9/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.8770 - loss: 0.2723 - val_accuracy: 0.8600 - val_loss: 0.3281\n",
+      "Epoch 10/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m25s\u001b[0m 2s/step - accuracy: 0.7999 - loss: 0.3435 - val_accuracy: 0.8000 - val_loss: 0.3425\n",
+      "Epoch 11/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m26s\u001b[0m 2s/step - accuracy: 0.8792 - loss: 0.2466 - val_accuracy: 0.8800 - val_loss: 0.2944\n",
+      "Epoch 12/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m39s\u001b[0m 2s/step - accuracy: 0.8830 - loss: 0.2580 - val_accuracy: 0.8800 - val_loss: 0.3173\n",
+      "Epoch 13/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.8809 - loss: 0.2525 - val_accuracy: 0.8400 - val_loss: 0.4210\n",
+      "Epoch 14/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.7583 - loss: 0.8210 - val_accuracy: 0.7200 - val_loss: 0.5640\n",
+      "Epoch 15/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.7720 - loss: 0.5518 - val_accuracy: 0.5800 - val_loss: 0.6116\n",
+      "Epoch 16/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m24s\u001b[0m 2s/step - accuracy: 0.7568 - loss: 0.4936 - val_accuracy: 0.8000 - val_loss: 0.4922\n",
+      "Epoch 17/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m25s\u001b[0m 2s/step - accuracy: 0.8458 - loss: 0.4430 - val_accuracy: 0.8200 - val_loss: 0.3403\n",
+      "Epoch 18/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m25s\u001b[0m 2s/step - accuracy: 0.9390 - loss: 0.2092 - val_accuracy: 0.8600 - val_loss: 0.3544\n",
+      "Epoch 19/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m25s\u001b[0m 2s/step - accuracy: 0.9121 - loss: 0.2415 - val_accuracy: 0.8800 - val_loss: 0.3296\n",
+      "Epoch 20/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m43s\u001b[0m 2s/step - accuracy: 0.9211 - loss: 0.1826 - val_accuracy: 0.8600 - val_loss: 0.3881\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. \n"
+     ]
+    }
+   ],
+   "source": [
+    "# cnn_train.py\n",
+    "import os\n",
+    "import cv2\n",
+    "import numpy as np\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "from sklearn.preprocessing import LabelEncoder\n",
+    "import tensorflow as tf\n",
+    "from tensorflow.keras import layers, models, Input\n",
+    "\n",
+    "# SETTINGS\n",
+    "DATASET_DIR = \"datasetfifth\"\n",
+    "IMG_SIZE = (256, 256)\n",
+    "CLASS_NAMES = sorted(os.listdir(DATASET_DIR))\n",
+    "\n",
+    "# LOAD DATASET\n",
+    "X = []\n",
+    "y = []\n",
+    "for label in CLASS_NAMES:\n",
+    "    label_dir = os.path.join(DATASET_DIR, label)\n",
+    "    for img_name in os.listdir(label_dir):\n",
+    "        img_path = os.path.join(label_dir, img_name)\n",
+    "        img = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)\n",
+    "        if img is None:\n",
+    "            continue\n",
+    "        img = cv2.resize(img, IMG_SIZE)\n",
+    "        X.append(img)\n",
+    "        y.append(label)\n",
+    "\n",
+    "X = np.array(X)[..., np.newaxis] / 255.0\n",
+    "y = np.array(y)\n",
+    "\n",
+    "# ENCODE LABELS\n",
+    "encoder = LabelEncoder()\n",
+    "y_encoded = encoder.fit_transform(y)\n",
+    "y_onehot = tf.keras.utils.to_categorical(y_encoded)\n",
+    "\n",
+    "# SPLIT\n",
+    "X_train, X_val, y_train, y_val = train_test_split(\n",
+    "    X, y_onehot, test_size=0.2, stratify=y_onehot, random_state=42\n",
+    ")\n",
+    "\n",
+    "# FUNCTIONAL MODEL\n",
+    "inputs = Input(shape=(*IMG_SIZE, 1))\n",
+    "x = layers.Conv2D(32, (3, 3), activation='relu')(inputs)\n",
+    "x = layers.MaxPooling2D((2, 2))(x)\n",
+    "x = layers.Conv2D(64, (3, 3), activation='relu')(x)\n",
+    "x = layers.MaxPooling2D((2, 2))(x)\n",
+    "x = layers.Conv2D(128, (3, 3), activation='relu')(x)\n",
+    "x = layers.MaxPooling2D((2, 2))(x)\n",
+    "x = layers.Flatten()(x)\n",
+    "x = layers.Dense(128, activation='relu', name=\"feature_layer\")(x)\n",
+    "x = layers.Dropout(0.4)(x)\n",
+    "outputs = layers.Dense(len(CLASS_NAMES), activation='softmax')(x)\n",
+    "\n",
+    "cnn_model = models.Model(inputs=inputs, outputs=outputs)\n",
+    "cnn_model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n",
+    "\n",
+    "cnn_model.fit(X_train, y_train, validation_data=(X_val, y_val), epochs=20, batch_size=16)\n",
+    "\n",
+    "cnn_model.save(\"cnn_model.h5\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "b2275068-ed60-4f7a-969b-919c43d33d71",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 1/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m6s\u001b[0m 110ms/step - accuracy: 0.3309 - loss: 1.5254 - val_accuracy: 0.6200 - val_loss: 1.2971\n",
+      "Epoch 2/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m2s\u001b[0m 44ms/step - accuracy: 0.5767 - loss: 1.2070 - val_accuracy: 0.6200 - val_loss: 0.8147\n",
+      "Epoch 3/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 44ms/step - accuracy: 0.6403 - loss: 0.7720 - val_accuracy: 0.8400 - val_loss: 0.4462\n",
+      "Epoch 4/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 41ms/step - accuracy: 0.8347 - loss: 0.4908 - val_accuracy: 0.9600 - val_loss: 0.2491\n",
+      "Epoch 5/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 40ms/step - accuracy: 1.0000 - loss: 0.1717 - val_accuracy: 1.0000 - val_loss: 0.0706\n",
+      "Epoch 6/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 47ms/step - accuracy: 1.0000 - loss: 0.0675 - val_accuracy: 1.0000 - val_loss: 0.0212\n",
+      "Epoch 7/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 41ms/step - accuracy: 0.9743 - loss: 0.1015 - val_accuracy: 0.9800 - val_loss: 0.1411\n",
+      "Epoch 8/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 46ms/step - accuracy: 1.0000 - loss: 0.0296 - val_accuracy: 1.0000 - val_loss: 0.0093\n",
+      "Epoch 9/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 41ms/step - accuracy: 1.0000 - loss: 0.0174 - val_accuracy: 1.0000 - val_loss: 0.0080\n",
+      "Epoch 10/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 40ms/step - accuracy: 0.9921 - loss: 0.0191 - val_accuracy: 1.0000 - val_loss: 0.0066\n",
+      "Epoch 11/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 46ms/step - accuracy: 0.9921 - loss: 0.0200 - val_accuracy: 0.9800 - val_loss: 0.0987\n",
+      "Epoch 12/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 46ms/step - accuracy: 1.0000 - loss: 0.0119 - val_accuracy: 1.0000 - val_loss: 0.0037\n",
+      "Epoch 13/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 42ms/step - accuracy: 1.0000 - loss: 0.0075 - val_accuracy: 1.0000 - val_loss: 0.0031\n",
+      "Epoch 14/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 48ms/step - accuracy: 1.0000 - loss: 0.0068 - val_accuracy: 1.0000 - val_loss: 0.0026\n",
+      "Epoch 15/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 41ms/step - accuracy: 1.0000 - loss: 0.0050 - val_accuracy: 1.0000 - val_loss: 0.0023\n",
+      "Epoch 16/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 43ms/step - accuracy: 1.0000 - loss: 0.0038 - val_accuracy: 1.0000 - val_loss: 0.0020\n",
+      "Epoch 17/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 41ms/step - accuracy: 1.0000 - loss: 0.0043 - val_accuracy: 1.0000 - val_loss: 0.0018\n",
+      "Epoch 18/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 42ms/step - accuracy: 1.0000 - loss: 0.0034 - val_accuracy: 1.0000 - val_loss: 0.0016\n",
+      "Epoch 19/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 50ms/step - accuracy: 1.0000 - loss: 0.0039 - val_accuracy: 1.0000 - val_loss: 0.0014\n",
+      "Epoch 20/20\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 46ms/step - accuracy: 1.0000 - loss: 0.0030 - val_accuracy: 1.0000 - val_loss: 0.0013\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. \n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "from sklearn.preprocessing import MinMaxScaler, LabelEncoder\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "from tensorflow.keras.models import Model\n",
+    "from tensorflow.keras.layers import Input, LSTM, Dropout, Dense\n",
+    "from tensorflow.keras.utils import to_categorical\n",
+    "\n",
+    "# Load data\n",
+    "df = pd.read_csv(\"synthetic_multiday_sensor_dataset.csv\")\n",
+    "df.columns = df.columns.str.strip()\n",
+    "\n",
+    "# Encode class labels\n",
+    "label_encoder = LabelEncoder()\n",
+    "df['class_encoded'] = label_encoder.fit_transform(df['Class'])\n",
+    "\n",
+    "# Features to use\n",
+    "features = [\n",
+    "    'Estrogen_pg_ml', 'Progesterone_ng_ml', 'GSR_uS', 'BBT_C',\n",
+    "    'HeartRate_bpm', 'HRV_ms', 'BP_Systolic_mmHg', 'SpO2_percent',\n",
+    "    'Sleep_Score', 'Steps_per_day'\n",
+    "]\n",
+    "\n",
+    "# Normalize features\n",
+    "scaler = MinMaxScaler()\n",
+    "df[features] = scaler.fit_transform(df[features])\n",
+    "df = df.sort_values(['Patient_ID', 'Day']).reset_index(drop=True)\n",
+    "\n",
+    "# Create time sequences\n",
+    "sequence_length = 30\n",
+    "X, y = [], []\n",
+    "\n",
+    "for patient_id, group in df.groupby('Patient_ID'):\n",
+    "    group = group.reset_index(drop=True)\n",
+    "    for start in range(len(group) - sequence_length + 1):\n",
+    "        end = start + sequence_length\n",
+    "        X.append(group.loc[start:end-1, features].values)\n",
+    "        y.append(group.loc[end-1, 'class_encoded'])\n",
+    "\n",
+    "X = np.array(X)\n",
+    "y = to_categorical(y)\n",
+    "\n",
+    "# Save X for later use in fusion\n",
+    "np.save(\"lstm_input.npy\", X)\n",
+    "\n",
+    "# Split by patient\n",
+    "unique_patients = df['Patient_ID'].unique()\n",
+    "train_pats, val_pats = train_test_split(unique_patients, test_size=0.2, random_state=42)\n",
+    "\n",
+    "def filter_by_patients(X, y, df, sequence_length, patients):\n",
+    "    mask = []\n",
+    "    for patient_id, group in df.groupby('Patient_ID'):\n",
+    "        total_sequences = max(len(group) - sequence_length + 1, 0)\n",
+    "        mask.extend([patient_id in patients] * total_sequences)\n",
+    "    return X[mask], y[mask]\n",
+    "\n",
+    "X_train, y_train = filter_by_patients(X, y, df, sequence_length, train_pats)\n",
+    "X_val, y_val = filter_by_patients(X, y, df, sequence_length, val_pats)\n",
+    "\n",
+    "# Build LSTM model using Functional API\n",
+    "input_layer = Input(shape=(sequence_length, len(features)))\n",
+    "x = LSTM(64)(input_layer)\n",
+    "x = Dropout(0.3)(x)\n",
+    "dense_features = Dense(64, activation='relu')(x)\n",
+    "output_layer = Dense(y.shape[1], activation='softmax')(dense_features)\n",
+    "\n",
+    "lstm_model = Model(inputs=input_layer, outputs=output_layer)\n",
+    "\n",
+    "lstm_model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n",
+    "\n",
+    "# Train model\n",
+    "lstm_model.fit(X_train, y_train, validation_data=(X_val, y_val), epochs=20, batch_size=16)\n",
+    "\n",
+    "# Save the trained model\n",
+    "lstm_model.save(\"lstm_model.h5\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "5534fb86-19fc-4570-b5ae-b09f72b98524",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\"><span style=\"font-weight: bold\">Model: \"functional_57\"</span>\n",
+       "</pre>\n"
+      ],
+      "text/plain": [
+       "\u001b[1mModel: \"functional_57\"\u001b[0m\n"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    },
+    {
+     "data": {
+      "text/html": [
+       "<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\">┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n",
+       "┃<span style=\"font-weight: bold\"> Layer (type)                  </span>┃<span style=\"font-weight: bold\"> Output Shape              </span>┃<span style=\"font-weight: bold\">         Param # </span>┃<span style=\"font-weight: bold\"> Connected to               </span>┃\n",
+       "┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n",
+       "│ cnn_input (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">InputLayer</span>)        │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">256</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">256</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">1</span>)       │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ -                          │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ conv2d_6 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Conv2D</span>)             │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">254</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">254</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">32</span>)      │             <span style=\"color: #00af00; text-decoration-color: #00af00\">320</span> │ cnn_input[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ max_pooling2d_6               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">127</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">127</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">32</span>)      │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ conv2d_6[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]             │\n",
+       "│ (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">MaxPooling2D</span>)                │                           │                 │                            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ conv2d_7 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Conv2D</span>)             │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">125</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">125</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)      │          <span style=\"color: #00af00; text-decoration-color: #00af00\">18,496</span> │ max_pooling2d_6[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]      │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ max_pooling2d_7               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">62</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">62</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)        │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ conv2d_7[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]             │\n",
+       "│ (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">MaxPooling2D</span>)                │                           │                 │                            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ conv2d_8 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Conv2D</span>)             │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">60</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">60</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">128</span>)       │          <span style=\"color: #00af00; text-decoration-color: #00af00\">73,856</span> │ max_pooling2d_7[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]      │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ max_pooling2d_8               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">30</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">30</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">128</span>)       │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ conv2d_8[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]             │\n",
+       "│ (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">MaxPooling2D</span>)                │                           │                 │                            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ flatten_2 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Flatten</span>)           │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">115200</span>)            │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ max_pooling2d_8[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]      │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ lstm_input (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">InputLayer</span>)       │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">30</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">10</span>)            │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ -                          │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_6 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dense</span>)               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">128</span>)               │      <span style=\"color: #00af00; text-decoration-color: #00af00\">14,745,728</span> │ flatten_2[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ lstm_1 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">LSTM</span>)                 │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)                │          <span style=\"color: #00af00; text-decoration-color: #00af00\">19,200</span> │ lstm_input[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]           │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dropout_3 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dropout</span>)           │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">128</span>)               │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ dense_6[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]              │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dropout_4 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dropout</span>)           │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)                │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ lstm_1[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]               │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_7 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dense</span>)               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)                │           <span style=\"color: #00af00; text-decoration-color: #00af00\">8,256</span> │ dropout_3[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_8 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dense</span>)               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)                │           <span style=\"color: #00af00; text-decoration-color: #00af00\">4,160</span> │ dropout_4[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ concatenate (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Concatenate</span>)     │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">128</span>)               │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ dense_7[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>],             │\n",
+       "│                               │                           │                 │ dense_8[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]              │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_9 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dense</span>)               │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)                │           <span style=\"color: #00af00; text-decoration-color: #00af00\">8,256</span> │ concatenate[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]          │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dropout_5 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dropout</span>)           │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">64</span>)                │               <span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> │ dense_9[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]              │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_10 (<span style=\"color: #0087ff; text-decoration-color: #0087ff\">Dense</span>)              │ (<span style=\"color: #00d7ff; text-decoration-color: #00d7ff\">None</span>, <span style=\"color: #00af00; text-decoration-color: #00af00\">5</span>)                 │             <span style=\"color: #00af00; text-decoration-color: #00af00\">325</span> │ dropout_5[<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>][<span style=\"color: #00af00; text-decoration-color: #00af00\">0</span>]            │\n",
+       "└───────────────────────────────┴───────────────────────────┴─────────────────┴────────────────────────────┘\n",
+       "</pre>\n"
+      ],
+      "text/plain": [
+       "┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓\n",
+       "┃\u001b[1m \u001b[0m\u001b[1mLayer (type)                 \u001b[0m\u001b[1m \u001b[0m┃\u001b[1m \u001b[0m\u001b[1mOutput Shape             \u001b[0m\u001b[1m \u001b[0m┃\u001b[1m \u001b[0m\u001b[1m        Param #\u001b[0m\u001b[1m \u001b[0m┃\u001b[1m \u001b[0m\u001b[1mConnected to              \u001b[0m\u001b[1m \u001b[0m┃\n",
+       "┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩\n",
+       "│ cnn_input (\u001b[38;5;33mInputLayer\u001b[0m)        │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m256\u001b[0m, \u001b[38;5;34m256\u001b[0m, \u001b[38;5;34m1\u001b[0m)       │               \u001b[38;5;34m0\u001b[0m │ -                          │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ conv2d_6 (\u001b[38;5;33mConv2D\u001b[0m)             │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m254\u001b[0m, \u001b[38;5;34m254\u001b[0m, \u001b[38;5;34m32\u001b[0m)      │             \u001b[38;5;34m320\u001b[0m │ cnn_input[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ max_pooling2d_6               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m127\u001b[0m, \u001b[38;5;34m127\u001b[0m, \u001b[38;5;34m32\u001b[0m)      │               \u001b[38;5;34m0\u001b[0m │ conv2d_6[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]             │\n",
+       "│ (\u001b[38;5;33mMaxPooling2D\u001b[0m)                │                           │                 │                            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ conv2d_7 (\u001b[38;5;33mConv2D\u001b[0m)             │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m125\u001b[0m, \u001b[38;5;34m125\u001b[0m, \u001b[38;5;34m64\u001b[0m)      │          \u001b[38;5;34m18,496\u001b[0m │ max_pooling2d_6[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]      │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ max_pooling2d_7               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m62\u001b[0m, \u001b[38;5;34m62\u001b[0m, \u001b[38;5;34m64\u001b[0m)        │               \u001b[38;5;34m0\u001b[0m │ conv2d_7[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]             │\n",
+       "│ (\u001b[38;5;33mMaxPooling2D\u001b[0m)                │                           │                 │                            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ conv2d_8 (\u001b[38;5;33mConv2D\u001b[0m)             │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m60\u001b[0m, \u001b[38;5;34m60\u001b[0m, \u001b[38;5;34m128\u001b[0m)       │          \u001b[38;5;34m73,856\u001b[0m │ max_pooling2d_7[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]      │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ max_pooling2d_8               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m30\u001b[0m, \u001b[38;5;34m30\u001b[0m, \u001b[38;5;34m128\u001b[0m)       │               \u001b[38;5;34m0\u001b[0m │ conv2d_8[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]             │\n",
+       "│ (\u001b[38;5;33mMaxPooling2D\u001b[0m)                │                           │                 │                            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ flatten_2 (\u001b[38;5;33mFlatten\u001b[0m)           │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m115200\u001b[0m)            │               \u001b[38;5;34m0\u001b[0m │ max_pooling2d_8[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]      │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ lstm_input (\u001b[38;5;33mInputLayer\u001b[0m)       │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m30\u001b[0m, \u001b[38;5;34m10\u001b[0m)            │               \u001b[38;5;34m0\u001b[0m │ -                          │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_6 (\u001b[38;5;33mDense\u001b[0m)               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m128\u001b[0m)               │      \u001b[38;5;34m14,745,728\u001b[0m │ flatten_2[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ lstm_1 (\u001b[38;5;33mLSTM\u001b[0m)                 │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m64\u001b[0m)                │          \u001b[38;5;34m19,200\u001b[0m │ lstm_input[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]           │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dropout_3 (\u001b[38;5;33mDropout\u001b[0m)           │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m128\u001b[0m)               │               \u001b[38;5;34m0\u001b[0m │ dense_6[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]              │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dropout_4 (\u001b[38;5;33mDropout\u001b[0m)           │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m64\u001b[0m)                │               \u001b[38;5;34m0\u001b[0m │ lstm_1[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]               │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_7 (\u001b[38;5;33mDense\u001b[0m)               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m64\u001b[0m)                │           \u001b[38;5;34m8,256\u001b[0m │ dropout_3[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_8 (\u001b[38;5;33mDense\u001b[0m)               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m64\u001b[0m)                │           \u001b[38;5;34m4,160\u001b[0m │ dropout_4[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]            │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ concatenate (\u001b[38;5;33mConcatenate\u001b[0m)     │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m128\u001b[0m)               │               \u001b[38;5;34m0\u001b[0m │ dense_7[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m],             │\n",
+       "│                               │                           │                 │ dense_8[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]              │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_9 (\u001b[38;5;33mDense\u001b[0m)               │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m64\u001b[0m)                │           \u001b[38;5;34m8,256\u001b[0m │ concatenate[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]          │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dropout_5 (\u001b[38;5;33mDropout\u001b[0m)           │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m64\u001b[0m)                │               \u001b[38;5;34m0\u001b[0m │ dense_9[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]              │\n",
+       "├───────────────────────────────┼───────────────────────────┼─────────────────┼────────────────────────────┤\n",
+       "│ dense_10 (\u001b[38;5;33mDense\u001b[0m)              │ (\u001b[38;5;45mNone\u001b[0m, \u001b[38;5;34m5\u001b[0m)                 │             \u001b[38;5;34m325\u001b[0m │ dropout_5[\u001b[38;5;34m0\u001b[0m][\u001b[38;5;34m0\u001b[0m]            │\n",
+       "└───────────────────────────────┴───────────────────────────┴─────────────────┴────────────────────────────┘\n"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    },
+    {
+     "data": {
+      "text/html": [
+       "<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\"><span style=\"font-weight: bold\"> Total params: </span><span style=\"color: #00af00; text-decoration-color: #00af00\">14,878,597</span> (56.76 MB)\n",
+       "</pre>\n"
+      ],
+      "text/plain": [
+       "\u001b[1m Total params: \u001b[0m\u001b[38;5;34m14,878,597\u001b[0m (56.76 MB)\n"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    },
+    {
+     "data": {
+      "text/html": [
+       "<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\"><span style=\"font-weight: bold\"> Trainable params: </span><span style=\"color: #00af00; text-decoration-color: #00af00\">14,878,597</span> (56.76 MB)\n",
+       "</pre>\n"
+      ],
+      "text/plain": [
+       "\u001b[1m Trainable params: \u001b[0m\u001b[38;5;34m14,878,597\u001b[0m (56.76 MB)\n"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    },
+    {
+     "data": {
+      "text/html": [
+       "<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\"><span style=\"font-weight: bold\"> Non-trainable params: </span><span style=\"color: #00af00; text-decoration-color: #00af00\">0</span> (0.00 B)\n",
+       "</pre>\n"
+      ],
+      "text/plain": [
+       "\u001b[1m Non-trainable params: \u001b[0m\u001b[38;5;34m0\u001b[0m (0.00 B)\n"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "from tensorflow.keras.layers import Input, Conv2D, MaxPooling2D, Flatten, Dense, Dropout, LSTM, concatenate\n",
+    "from tensorflow.keras.models import Model\n",
+    "\n",
+    "# CNN branch\n",
+    "cnn_input = Input(shape=(256, 256, 1), name=\"cnn_input\")\n",
+    "x = Conv2D(32, (3, 3), activation='relu')(cnn_input)\n",
+    "x = MaxPooling2D((2, 2))(x)\n",
+    "x = Conv2D(64, (3, 3), activation='relu')(x)\n",
+    "x = MaxPooling2D((2, 2))(x)\n",
+    "x = Conv2D(128, (3, 3), activation='relu')(x)\n",
+    "x = MaxPooling2D((2, 2))(x)\n",
+    "x = Flatten()(x)\n",
+    "x = Dense(128, activation='relu')(x)\n",
+    "x = Dropout(0.4)(x)\n",
+    "cnn_output = Dense(64, activation='relu')(x)\n",
+    "\n",
+    "# LSTM branch\n",
+    "lstm_input = Input(shape=(30, 10), name=\"lstm_input\")\n",
+    "y = LSTM(64)(lstm_input)\n",
+    "y = Dropout(0.3)(y)\n",
+    "lstm_output = Dense(64, activation='relu')(y)\n",
+    "\n",
+    "# Fusion\n",
+    "combined = concatenate([cnn_output, lstm_output])\n",
+    "z = Dense(64, activation='relu')(combined)\n",
+    "z = Dropout(0.3)(z)\n",
+    "output = Dense(5, activation='softmax')(z)  # 5 classes\n",
+    "\n",
+    "# Final model\n",
+    "dfg_model = Model(inputs=[cnn_input, lstm_input], outputs=output)\n",
+    "dfg_model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n",
+    "\n",
+    "dfg_model.summary()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "2a6fdac4-3650-4594-af13-3cc9dbf39280",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.\n"
+     ]
+    }
+   ],
+   "source": [
+    "# extract_cnn_features.py\n",
+    "import numpy as np\n",
+    "import os\n",
+    "import cv2\n",
+    "from tensorflow.keras.models import load_model, Model\n",
+    "\n",
+    "# Load the trained model\n",
+    "cnn_model = load_model(\"cnn_model.h5\")\n",
+    "\n",
+    "# Define intermediate model to extract features from the \"feature_layer\"\n",
+    "feature_extractor = Model(inputs=cnn_model.input, outputs=cnn_model.get_layer(\"feature_layer\").output)\n",
+    "\n",
+    "# Extract CNN features\n",
+    "DATASET_DIR = \"datasetfifth\"\n",
+    "IMG_SIZE = (256, 256)\n",
+    "CLASS_NAMES = sorted(os.listdir(DATASET_DIR))\n",
+    "\n",
+    "features = []\n",
+    "labels = []\n",
+    "\n",
+    "for label in CLASS_NAMES:\n",
+    "    label_dir = os.path.join(DATASET_DIR, label)\n",
+    "    for img_name in os.listdir(label_dir):\n",
+    "        img_path = os.path.join(label_dir, img_name)\n",
+    "        img = cv2.imread(img_path, cv2.IMREAD_GRAYSCALE)\n",
+    "        if img is None:\n",
+    "            continue\n",
+    "        img = cv2.resize(img, IMG_SIZE).astype(\"float32\") / 255.0\n",
+    "        img = np.expand_dims(img, axis=[0, -1])  # shape: (1, 256, 256, 1)\n",
+    "        feat = feature_extractor.predict(img, verbose=0)\n",
+    "        features.append(feat.squeeze())\n",
+    "        labels.append(label)\n",
+    "\n",
+    "features = np.array(features)\n",
+    "labels = np.array(labels)\n",
+    "\n",
+    "np.save(\"cnn_features.npy\", features)\n",
+    "np.save(\"cnn_labels.npy\", labels)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "694994ab-25d8-4fe8-821a-bdfa13d92b78",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\u001b[1m8/8\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 78ms/step\n"
+     ]
+    }
+   ],
+   "source": [
+    "from tensorflow.keras.models import load_model, Model\n",
+    "import numpy as np\n",
+    "\n",
+    "# Load trained LSTM model\n",
+    "lstm_model = load_model(\"lstm_model.h5\")\n",
+    "\n",
+    "# Create feature extractor model (up to Dense(64))\n",
+    "lstm_feature_extractor = Model(inputs=lstm_model.input, outputs=lstm_model.layers[-2].output)\n",
+    "\n",
+    "# Load LSTM input\n",
+    "X_lstm = np.load(\"lstm_input.npy\")  # You may need to save this during preprocessing\n",
+    "\n",
+    "# Extract features\n",
+    "lstm_features = lstm_feature_extractor.predict(X_lstm, verbose=1)  # shape: (samples, 64)\n",
+    "\n",
+    "# Save for fusion step\n",
+    "np.save(\"lstm_features.npy\", lstm_features)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "e9a4017e-38e3-44d1-92b5-450c71362ef9",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import numpy as np\n",
+    "from sklearn.preprocessing import LabelEncoder\n",
+    "from tensorflow.keras.utils import to_categorical\n",
+    "\n",
+    "# Load CNN labels (these are used as final ground truth)\n",
+    "cnn_labels = np.load(\"cnn_labels.npy\")  # shape: (num_samples,)\n",
+    "label_encoder = LabelEncoder()\n",
+    "integer_labels = label_encoder.fit_transform(cnn_labels)\n",
+    "one_hot_labels = to_categorical(integer_labels)\n",
+    "\n",
+    "# Save for later use\n",
+    "np.save(\"fusion_labels.npy\", one_hot_labels)\n",
+    "np.save(\"label_classes.npy\", label_encoder.classes_)  # save class names (e.g., ['active', 'declining', ...])\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "a571e740-5bae-4452-8bfb-9c4dded8851d",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# Load features\n",
+    "cnn_features = np.load(\"cnn_features.npy\")\n",
+    "lstm_features = np.load(\"lstm_features.npy\")\n",
+    "labels = np.load(\"fusion_labels.npy\")  # one-hot encoded\n",
+    "\n",
+    "# Check matching\n",
+    "assert cnn_features.shape[0] == lstm_features.shape[0] == labels.shape[0], \"Mismatch in sample size\"\n",
+    "\n",
+    "# Fuse features\n",
+    "fused_features = np.concatenate([cnn_features, lstm_features], axis=1)\n",
+    "np.save(\"fused_features.npy\", fused_features)\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "ee0f8681-c822-46e8-af9c-6896fe1ac5c9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "C:\\Users\\Angelo\\projects_env\\lib\\site-packages\\keras\\src\\layers\\core\\dense.py:93: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.\n",
+      "  super().__init__(activity_regularizer=activity_regularizer, **kwargs)\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Epoch 1/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m5s\u001b[0m 81ms/step - accuracy: 0.4703 - loss: 1.5968 - val_accuracy: 1.0000 - val_loss: 0.0934\n",
+      "Epoch 2/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 26ms/step - accuracy: 0.9540 - loss: 0.2195 - val_accuracy: 1.0000 - val_loss: 0.0118\n",
+      "Epoch 3/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 25ms/step - accuracy: 0.9921 - loss: 0.0361 - val_accuracy: 1.0000 - val_loss: 0.0025\n",
+      "Epoch 4/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 0.0195 - val_accuracy: 1.0000 - val_loss: 0.0011\n",
+      "Epoch 5/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 32ms/step - accuracy: 0.9854 - loss: 0.0423 - val_accuracy: 1.0000 - val_loss: 0.0011\n",
+      "Epoch 6/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 25ms/step - accuracy: 0.9976 - loss: 0.0127 - val_accuracy: 1.0000 - val_loss: 4.0040e-04\n",
+      "Epoch 7/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 0.0032 - val_accuracy: 1.0000 - val_loss: 2.0453e-04\n",
+      "Epoch 8/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 0.0030 - val_accuracy: 1.0000 - val_loss: 1.3943e-04\n",
+      "Epoch 9/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 0.0043 - val_accuracy: 1.0000 - val_loss: 1.3664e-04\n",
+      "Epoch 10/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 0.0029 - val_accuracy: 1.0000 - val_loss: 1.1592e-04\n",
+      "Epoch 11/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 0.0040 - val_accuracy: 1.0000 - val_loss: 9.8564e-05\n",
+      "Epoch 12/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 26ms/step - accuracy: 1.0000 - loss: 0.0036 - val_accuracy: 1.0000 - val_loss: 1.1943e-04\n",
+      "Epoch 13/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 25ms/step - accuracy: 1.0000 - loss: 9.3555e-04 - val_accuracy: 1.0000 - val_loss: 8.8609e-05\n",
+      "Epoch 14/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 26ms/step - accuracy: 1.0000 - loss: 0.0020 - val_accuracy: 1.0000 - val_loss: 6.7923e-05\n",
+      "Epoch 15/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 30ms/step - accuracy: 1.0000 - loss: 8.6056e-04 - val_accuracy: 1.0000 - val_loss: 4.9761e-05\n",
+      "Epoch 16/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 7.2549e-04 - val_accuracy: 1.0000 - val_loss: 4.1438e-05\n",
+      "Epoch 17/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 0.9964 - loss: 0.0059 - val_accuracy: 1.0000 - val_loss: 4.7299e-05\n",
+      "Epoch 18/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 0.0046 - val_accuracy: 1.0000 - val_loss: 4.7849e-05\n",
+      "Epoch 19/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 0.0016 - val_accuracy: 1.0000 - val_loss: 2.7795e-05\n",
+      "Epoch 20/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 5.6618e-04 - val_accuracy: 1.0000 - val_loss: 1.6071e-05\n",
+      "Epoch 21/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 0.0012 - val_accuracy: 1.0000 - val_loss: 1.1003e-05\n",
+      "Epoch 22/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 20ms/step - accuracy: 1.0000 - loss: 3.1624e-04 - val_accuracy: 1.0000 - val_loss: 1.0430e-05\n",
+      "Epoch 23/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 0.0014 - val_accuracy: 1.0000 - val_loss: 9.7580e-06\n",
+      "Epoch 24/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 2.9783e-04 - val_accuracy: 1.0000 - val_loss: 6.6064e-06\n",
+      "Epoch 25/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 32ms/step - accuracy: 1.0000 - loss: 0.0011 - val_accuracy: 1.0000 - val_loss: 5.2403e-06\n",
+      "Epoch 26/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m1s\u001b[0m 24ms/step - accuracy: 1.0000 - loss: 2.2739e-04 - val_accuracy: 1.0000 - val_loss: 4.7396e-06\n",
+      "Epoch 27/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 23ms/step - accuracy: 1.0000 - loss: 2.0897e-04 - val_accuracy: 1.0000 - val_loss: 4.3153e-06\n",
+      "Epoch 28/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 33ms/step - accuracy: 1.0000 - loss: 2.5948e-04 - val_accuracy: 1.0000 - val_loss: 3.8528e-06\n",
+      "Epoch 29/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 30ms/step - accuracy: 1.0000 - loss: 2.3264e-04 - val_accuracy: 1.0000 - val_loss: 3.5142e-06\n",
+      "Epoch 30/30\n",
+      "\u001b[1m13/13\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 26ms/step - accuracy: 1.0000 - loss: 1.9003e-04 - val_accuracy: 1.0000 - val_loss: 3.1542e-06\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "WARNING:absl:You are saving your model as an HDF5 file via `model.save()` or `keras.saving.save_model(model)`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')` or `keras.saving.save_model(model, 'my_model.keras')`. \n"
+     ]
+    }
+   ],
+   "source": [
+    "from tensorflow.keras.models import Sequential\n",
+    "from tensorflow.keras.layers import Dense, Dropout\n",
+    "from sklearn.model_selection import train_test_split\n",
+    "\n",
+    "# Load\n",
+    "X = np.load(\"fused_features.npy\")\n",
+    "y = np.load(\"fusion_labels.npy\")\n",
+    "\n",
+    "# Train-test split\n",
+    "X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.2, random_state=42)\n",
+    "\n",
+    "# Define fusion classifier\n",
+    "fusion_model = Sequential([\n",
+    "    Dense(256, activation='relu', input_shape=(X.shape[1],)),\n",
+    "    Dropout(0.3),\n",
+    "    Dense(128, activation='relu'),\n",
+    "    Dropout(0.3),\n",
+    "    Dense(64, activation='relu'),\n",
+    "    Dense(y.shape[1], activation='softmax')  # Final layer for classification\n",
+    "])\n",
+    "\n",
+    "fusion_model.compile(optimizer='adam', loss='categorical_crossentropy', metrics=['accuracy'])\n",
+    "\n",
+    "# Train\n",
+    "fusion_model.fit(X_train, y_train, validation_data=(X_val, y_val), epochs=30, batch_size=16)\n",
+    "\n",
+    "# Save\n",
+    "fusion_model.save(\"dfg_net_fusion_model.h5\")\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "aa9196b6-d331-4d01-b215-73b3cb4e3ad7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\u001b[1m1/2\u001b[0m \u001b[32m━━━━━━━━━━\u001b[0m\u001b[37m━━━━━━━━━━\u001b[0m \u001b[1m0s\u001b[0m 138ms/stepWARNING:tensorflow:5 out of the last 260 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x00000212861196C0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.\n"
+     ]
+    },
+    {
+     "name": "stderr",
+     "output_type": "stream",
+     "text": [
+      "WARNING:tensorflow:5 out of the last 260 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x00000212861196C0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.\n"
+     ]
+    },
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "\u001b[1m2/2\u001b[0m \u001b[32m━━━━━━━━━━━━━━━━━━━━\u001b[0m\u001b[37m\u001b[0m \u001b[1m0s\u001b[0m 164ms/step\n",
+      "                precision    recall  f1-score   support\n",
+      "\n",
+      "        active       1.00      1.00      1.00        13\n",
+      "     anomalous       1.00      1.00      1.00         7\n",
+      "     declining       1.00      1.00      1.00        10\n",
+      "      inactive       1.00      1.00      1.00        11\n",
+      "perimenopausal       1.00      1.00      1.00         9\n",
+      "\n",
+      "      accuracy                           1.00        50\n",
+      "     macro avg       1.00      1.00      1.00        50\n",
+      "  weighted avg       1.00      1.00      1.00        50\n",
+      "\n"
+     ]
+    },
+    {
+     "data": {
+      "image/png": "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",
+      "text/plain": [
+       "<Figure size 640x480 with 2 Axes>"
+      ]
+     },
+     "metadata": {},
+     "output_type": "display_data"
+    }
+   ],
+   "source": [
+    "from sklearn.metrics import classification_report, confusion_matrix\n",
+    "import numpy as np\n",
+    "import seaborn as sns\n",
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "# Predict\n",
+    "y_pred = fusion_model.predict(X_val)\n",
+    "y_true = np.argmax(y_val, axis=1)\n",
+    "y_pred_classes = np.argmax(y_pred, axis=1)\n",
+    "\n",
+    "# Labels\n",
+    "label_names = np.load(\"label_classes.npy\")\n",
+    "\n",
+    "# Classification report\n",
+    "print(classification_report(y_true, y_pred_classes, target_names=label_names))\n",
+    "\n",
+    "# Confusion matrix\n",
+    "cm = confusion_matrix(y_true, y_pred_classes)\n",
+    "sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=label_names, yticklabels=label_names)\n",
+    "plt.xlabel(\"Predicted\")\n",
+    "plt.ylabel(\"True\")\n",
+    "plt.title(\"DFG-Net Confusion Matrix\")\n",
+    "plt.show()\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cb7180d8-4e09-4ed4-8d8d-56f0bb3e6dc2",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.10.0"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
